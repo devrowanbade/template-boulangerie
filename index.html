@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Boulangerie Ferron</title>
+<style>
+  /* ============================================
+     TEMPLATE "ARTISAN" — Site vitrine commerce alimentaire
+     Créé par Rowan Bade — rowanbade.dev
+
+     GUIDE RAPIDE DE PERSONNALISATION :
+     1. Couleurs : modifiez les variables ci-dessous (:root)
+     2. Textes : cherchez le contenu dans le HTML plus bas
+        et remplacez par les vôtres
+     3. Logo/Nom : modifiez la classe .logo dans la nav
+     4. Voir le fichier README.md pour le guide complet
+     ============================================ */
+  :root{
+    --crust: #2E2118;   /* Couleur sombre principale (fonds, textes forts) */
+    --crumb: #F4EBD8;   /* Couleur claire secondaire (fonds de section) */
+    --wheat: #C89B3C;   /* Couleur d'accent (boutons, highlights) */
+    --wheat-dark: #9C7526;
+    --jam: #8C2F39;     /* Couleur d'accent secondaire (prix, détails) */
+    --paper: #FBF6EC;   /* Fond général du site */
+    --ink: #2E2118;     /* Couleur du texte */
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .sans{ font-family: Helvetica, Arial, sans-serif; }
+
+  /* NAV */
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 28px 64px;
+    background: var(--paper);
+  }
+  .logo{
+    font-size: 24px; font-weight:bold; letter-spacing: 0.5px;
+  }
+  .logo span{ color: var(--wheat-dark); }
+  .navlinks{
+    display:flex; gap:36px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px; letter-spacing: 1.5px; text-transform:uppercase;
+    color: var(--crust);
+  }
+
+  /* HERO */
+  .hero{
+    background: var(--crust);
+    color: var(--crumb);
+    padding: 90px 64px 110px;
+    position: relative;
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px; letter-spacing: 3px; text-transform:uppercase;
+    color: var(--wheat);
+    margin-bottom: 22px;
+  }
+  .hero h1{
+    font-size: 74px;
+    line-height: 1.02;
+    max-width: 780px;
+    font-weight: normal;
+    margin-bottom: 26px;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--wheat);
+  }
+  .hero p.lead{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height:1.6;
+    max-width: 460px;
+    color: #E6D9BF;
+    margin-bottom: 40px;
+  }
+  .cta-row{ display:flex; gap:18px; align-items:center; }
+  .btn{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 13px; letter-spacing:1px; text-transform:uppercase;
+    padding: 16px 30px;
+    border-radius: 2px;
+    text-decoration:none;
+    display:inline-block;
+  }
+  .btn-primary{ background: var(--wheat); color: var(--crust); font-weight:bold; }
+  .btn-ghost{ color: var(--crumb); border: 1px solid rgba(244,235,216,0.4); }
+
+  .crust-edge{
+    position:absolute; bottom:-2px; left:0; width:100%; height:44px;
+    background: var(--paper);
+    clip-path: polygon(0% 100%, 0% 40%, 3% 60%, 6% 30%, 9% 55%, 12% 25%, 15% 58%, 18% 32%, 21% 60%, 24% 28%, 27% 55%, 30% 30%, 33% 60%, 36% 25%, 39% 58%, 42% 32%, 45% 55%, 48% 28%, 51% 60%, 54% 30%, 57% 58%, 60% 25%, 63% 55%, 66% 30%, 69% 60%, 72% 28%, 75% 55%, 78% 32%, 81% 58%, 84% 25%, 87% 60%, 90% 30%, 93% 55%, 96% 30%, 100% 55%, 100% 100%);
+  }
+
+  /* SECTION LABEL */
+  .section{ padding: 90px 64px; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom: 56px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 22px;
+  }
+  .section-head h2{ font-size: 40px; font-weight:normal; }
+  .section-head .tag{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px; letter-spacing:2px; text-transform:uppercase;
+    color: var(--wheat-dark);
+  }
+
+  /* PRODUCTS GRID */
+  .grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 40px;
+  }
+  .card{
+    background: white;
+    border: 1px solid #E7DCC4;
+    padding: 32px 28px;
+  }
+  .card .num{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 11px; letter-spacing:2px; color: var(--wheat-dark);
+    margin-bottom: 14px;
+  }
+  .card h3{ font-size: 24px; margin-bottom: 12px; }
+  .card p{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height:1.6; color: #5A4B39;
+    margin-bottom: 18px;
+  }
+  .card .price{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 15px; font-weight:bold; color: var(--jam);
+  }
+
+  /* ABOUT SPLIT */
+  .about{
+    background: var(--crumb);
+    padding: 90px 64px;
+    display:grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items:center;
+  }
+  .about .quoteblock{
+    font-size: 30px; line-height:1.35; font-style:italic;
+    border-left: 4px solid var(--jam);
+    padding-left: 30px;
+  }
+  .about .stats{
+    display:flex; gap: 50px; margin-top: 40px;
+  }
+  .stat b{ font-size: 34px; display:block; }
+  .stat span{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px; letter-spacing:1px; text-transform:uppercase; color:#5A4B39;
+  }
+  .about-photo{
+    background: var(--wheat);
+    height: 320px;
+    position:relative;
+    overflow:hidden;
+  }
+  .about-photo::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), transparent 40%),
+      repeating-linear-gradient(115deg, rgba(46,33,24,0.08) 0 18px, transparent 18px 36px);
+  }
+
+  /* FOOTER */
+  footer{
+    background: var(--crust); color: var(--crumb);
+    padding: 70px 64px 40px;
+    display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px;
+  }
+  footer h4{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px; letter-spacing:2px; text-transform:uppercase;
+    color: var(--wheat); margin-bottom: 18px;
+  }
+  footer p, footer li{
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 14px; line-height:2; color: #D8C9AC; list-style:none;
+  }
+  .foot-bottom{
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(244,235,216,0.15);
+    margin-top: 30px; padding-top: 24px;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 12px; color: #8A7A62;
+    display:flex; justify-content:space-between;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Boulangerie <span>Ferron</span></div>
+  <div class="navlinks">
+    <div>Nos Pains</div>
+    <div>Notre Histoire</div>
+    <div>Ateliers</div>
+    <div>Nous Trouver</div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Boulangerie artisanale — Depuis 1987</div>
+  <h1>Le pain se lève<br>à <em>4h du matin.</em><br>Nous aussi.</h1>
+  <p class="lead">Farines locales, levain naturel, cuisson au feu de bois. Trois générations de la famille Ferron pétrissent chaque jour le pain de votre quartier.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#">Voir nos pains</a>
+    <a class="btn btn-ghost" href="#">Nous trouver →</a>
+  </div>
+  <div class="crust-edge"></div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>Nos pains phares</h2>
+    <div class="tag">Cuits chaque matin dès 5h</div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="num">01 — LEVAIN</div>
+      <h3>Miche de Campagne</h3>
+      <p>Farine T80, levain naturel, 48h de fermentation lente pour une mie alvéolée et une croûte craquante.</p>
+      <div class="price">4,20 €</div>
+    </div>
+    <div class="card">
+      <div class="num">02 — TRADITION</div>
+      <h3>Baguette à l'Ancienne</h3>
+      <p>Notre recette historique, sans additifs, pétrie à la main chaque matin comme en 1987.</p>
+      <div class="price">1,30 €</div>
+    </div>
+    <div class="card">
+      <div class="num">03 — SIGNATURE</div>
+      <h3>Pain aux Noix de Grenoble</h3>
+      <p>Un classique de la maison, noix concassées à la main, parfait avec un fromage affiné.</p>
+      <div class="price">5,50 €</div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div>
+    <div class="quoteblock">"On ne fait pas du pain plus vite. On le fait mieux, et on attend qu'il soit prêt."</div>
+    <div class="stats">
+      <div class="stat"><b>38</b><span>Ans d'histoire</span></div>
+      <div class="stat"><b>6</b><span>Variétés de pain</span></div>
+      <div class="stat"><b>3</b><span>Générations Ferron</span></div>
+    </div>
+  </div>
+  <div class="about-photo"></div>
+</section>
+
+<footer>
+  <div>
+    <h4>Boulangerie Ferron</h4>
+    <p>Une adresse de quartier, un savoir-faire transmis depuis trois générations. Venez sentir le pain chaud dès l'ouverture.</p>
+  </div>
+  <div>
+    <h4>Horaires</h4>
+    <li>Mar – Sam · 6h30 – 19h30</li>
+    <li>Dimanche · 7h00 – 13h00</li>
+    <li>Lundi · Fermé</li>
+  </div>
+  <div>
+    <h4>Nous trouver</h4>
+    <li>12 Rue des Artisans</li>
+    <li>54150 Val de Briey</li>
+    <li>03 82 XX XX XX</li>
+  </div>
+  <div class="foot-bottom">
+    <span>© Boulangerie Ferron</span>
+    <span>Site réalisé par Rowan Bade — Créateur de sites web</span>
+  </div>
+</footer>
+
+</body>
+</html>
